@@ -1,0 +1,21 @@
+# prefect.yaml file for deploying the RBI USD flow
+name: lme_usd
+prefect-version: 3.7.8
+
+build: null
+push: null
+pull: []
+
+deployments:
+  - name: "LME USD Extraction"
+    entrypoint: "pricol-limited/LME-USD-Extraction/scrape_rbi_usd.py:rbi_usd_scraping_flow"
+    version: null
+    work_pool:
+      name: "production"
+      work_queue_name: null
+      job_variables: {}
+    schedule:
+      cron: "30 4 1 * *"
+      timezone: "Asia/Kolkata"
+      active: true
+    parameters: {}
